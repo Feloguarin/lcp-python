@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero_architecture.jpeg" alt="lcp-python System Architecture & Execution Lifecycle (L1-L4)" width="100%" />
+</p>
+
 # lcp-python
 
 [![CI](https://github.com/Feloguarin/lcp-python/actions/workflows/ci.yml/badge.svg)](https://github.com/Feloguarin/lcp-python/actions/workflows/ci.yml)
