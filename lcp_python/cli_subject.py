@@ -17,6 +17,8 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 from lcp_python.atr import assemble_atr
+from lcp_python.authority import is_within, link_attenuates
+from lcp_python.carrier import carrier_op
 from lcp_python.crypto import compute_atr_hash
 from lcp_python.errors import LCPError
 from lcp_python.schema import is_legal_context_json
@@ -105,6 +107,15 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
 
     if cls == "jcs":
         return {"output": _jcs_encode(inp)}
+
+    if cls == "carrier":
+        return {"output": carrier_op(inp)}
+
+    if cls == "isWithin":
+        return {"output": is_within(inp.get("child"), inp.get("parent"))}
+
+    if cls == "linkAttenuates":
+        return {"output": link_attenuates(inp.get("link"), inp.get("parent"))}
 
     return {"error": f"unimplemented-class:{cls}"}
 

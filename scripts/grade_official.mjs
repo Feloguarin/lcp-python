@@ -8,6 +8,7 @@ import { verifyCorpusSeal } from "../../.tmp_conformance/package/dist/seal.js";
 
 const phaseArgIdx = process.argv.indexOf("--phase");
 const phase = phaseArgIdx !== -1 ? process.argv[phaseArgIdx + 1] : undefined;
+const requireZeroUnimpl = process.argv.includes("--require-zero-unimpl");
 
 const pythonBin = process.env.PYTHON || resolve("../.venv/bin/python3");
 const vectorsUrl = pathToFileURL(resolve("../.tmp_conformance/package/vectors") + "/");
@@ -23,8 +24,9 @@ const seal = verifyCorpusSeal(
   manifest.areas,
 );
 
+const authentic = seal.root === CORPUS_ROOT;
 console.log(
-  `corpus seal: sealed=${seal.sealed} authentic=${seal.root === CORPUS_ROOT} root=${seal.root.slice(0, 16)}...`,
+  `corpus seal: sealed=${seal.sealed} authentic=${authentic} root=${seal.root}`,
 );
 
 const subject = new CliSubject(pythonBin, ["-m", "lcp_python.cli_subject"]);
@@ -45,4 +47,8 @@ if (realFailures.length > 0) {
   for (const f of realFailures.slice(0, 10)) {
     console.log(`  [${f.area}] ${f.case}: expected=${JSON.stringify(f.expected)} got=${JSON.stringify(f.got)}`);
   }
+}
+
+if (!seal.sealed || !authentic || realFailures.length > 0 || (requireZeroUnimpl && unimplemented.length > 0)) {
+  process.exit(1);
 }

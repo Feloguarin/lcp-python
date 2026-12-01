@@ -9,7 +9,7 @@ Graded directly via `CliSubject` (`python3 -m lcp_python.cli_subject`) against *
 - **Corpus Seal:** `sealed=true`, `authentic=true`
 - **Sealed Corpus Root Digest:** `13e291690afa0129740c785c660b6f1477d4ca4bb6d1438ec0f0a3cbb30549ad`
 - **Phase P1:** `103 passed`, `0 failed`, `0 unimplemented` (33 later-phase areas skipped)
-- **Full Corpus (44 areas, 867 cases):** `277 passed`, `0 failed`, `590 unimplemented`, `0 areas skipped`
+- **Full Corpus (44 areas, 867 cases):** `400 passed`, `0 failed`, `467 unimplemented`, `0 areas skipped`
 
 | Implemented Area | Phase | Result |
 | :--- | :--- | :--- |
@@ -18,14 +18,17 @@ Graded directly via `CliSubject` (`python3 -m lcp_python.cli_subject`) against *
 | `atr.assemble` (ATR v0.3 deterministic assembler) | P1 | 25 / 25 passed |
 | `terms.normalize` | P1 | 4 / 4 passed |
 | All 13 JSON Schema areas (`atr`, `vocabulary.*`, `report`, `evidence.*`, `authority.*`, `binding.profiles`, `placement.manifestSchema`) | P1 / P3 / P8 | 185 / 185 passed |
+| `carrier.*` (`stringParse`, `typeRegistry`, `roundTrip`) | P3 | 84 / 84 passed |
 | `legalContext.documents` | P3 | 36 / 36 passed |
+| `authority.attenuation` (`isWithin`) & `authority.linkAttenuates` | P3 | 39 / 39 passed |
 | `report.serialization` (RFC 8785 JCS) | P3 | 11 / 11 passed |
-| Out-of-scope payment-rail / authority-walk / placement areas | P3–P8 | 590 cleanly reported as `unimplemented-class:<class>` |
+| Out-of-scope payment-rail / chain-walk / placement areas | P3–P8 | 467 cleanly reported as `unimplemented-class:<class>` |
 
 ## Project Structure
 
 ```text
 lcp_python/
+├── .github/workflows/ci.yml        # GitHub Actions CI (unit tests + official Node 24 conformance grader)
 ├── LICENSE                         # Apache License 2.0
 ├── pyproject.toml                  # PEP 621 package metadata + lcp-python-subject entry point
 ├── README.md
@@ -35,6 +38,8 @@ lcp_python/
 │   ├── errors.py                   # Typed LCPErrorCode enum, ValidationIssue, LCPError
 │   ├── crypto.py                   # atrHash (32-byte compare), clauseId, Ed25519 & Level 3 SignedAcceptanceReceipt
 │   ├── atr.py                      # ATR v0.3 deterministic assembler (ECMA-262 key ordering & safe-integer rules)
+│   ├── carrier.py                  # LCP §8.1/§8.2 carrier codec (string, JSON, 32-byte forms & type registry)
+│   ├── authority.py                # ATA-2/ATA-3 bounds attenuation (isWithin) & delegation link checks
 │   ├── schema.py                   # Canonical legal-context.json parser, TrustLevel (L1–L4) & validator
 │   ├── discovery.py                # LCPDiscoveryClient (HTTPS, Cache-Control <= 24h), FixtureTransport & LocalMockLCPServer
 │   ├── policy.py                   # Prompt-injection-safe LCPBuyerPolicyGate + advertising-only dispute clause check

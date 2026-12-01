@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: pip install -e .
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Run end-to-end simulation
+        run: python3 simulate_lcp.py
+
+  lcp-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install lcp-python
+        run: pip install -e .
+      - name: Unpack official @integraledger/lcp-conformance@0.20.1 corpus
+        run: |
+          mkdir -p ../.tmp_conformance
+          cd ../.tmp_conformance
+          npm pack @integraledger/lcp-conformance@0.20.1
+          tar -xzf integraledger-lcp-conformance-0.20.1.tgz
+      - name: Grade Phase P1 (require 103/103, 0 failed, 0 unimplemented)
+        env:
+          PYTHON: python3
+        run: node scripts/grade_official.mjs --phase P1 --require-zero-unimpl
+      - name: Grade Full 867-Case Corpus (require 0 failures)
+        env:
+          PYTHON: python3
+        run: node scripts/grade_official.mjs
