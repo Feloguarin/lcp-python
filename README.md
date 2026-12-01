@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero_architecture.jpeg" alt="lcp-python System Architecture & Execution Lifecycle (L1-L4)" width="100%" />
+  <img src="assets/hero_lifecycle.jpeg" alt="lcp-python: How AI Agents Agree, Transact, and Settle Disputes Safely" width="100%" />
 </p>
 
 # lcp-python
