@@ -5,10 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lcp-python"
 version = "0.1.0"
-description = "Apache-2.0 Python implementation of the Legal Context Protocol (LCP)."
+description = "Conformance-graded Python SDK for the Legal Context Protocol (LCP v1) with an experimental Level 4 micro-dispute AI Arbitrator & Escrow adapter."
+readme = "README.md"
 license = { text = "Apache-2.0" }
+authors = [{ name = "Felipe Guarin", email = "feloguarin@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = ["cryptography>=38.0.0", "jsonschema>=4.18.0"]
+
+[project.urls]
+Homepage = "https://github.com/Feloguarin/lcp-python"
+Repository = "https://github.com/Feloguarin/lcp-python"
+Issues = "https://github.com/Feloguarin/lcp-python/issues"
 
 [project.scripts]
 lcp-python-subject = "lcp_python.cli_subject:main"
