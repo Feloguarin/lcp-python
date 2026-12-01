@@ -5,16 +5,18 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
 [![LCP Conformance](https://img.shields.io/badge/LCP_Conformance-P1_103%2F103_%7C_400%2F867-success.svg)](#conformance-scorecard)
 
-**`lcp-python`** is an open-source (Apache-2.0), conformance-graded Python SDK for the **[Legal Context Protocol (LCP) v1](https://github.com/legal-context-protocol/legal-context-protocol)**, paired with an experimental **Level 4 Micro-Dispute AI Arbitrator & Escrow** reference adapter.
+**`lcp-python`** is an open-source (Apache-2.0), conformance-graded Python SDK for the **[Legal Context Protocol (LCP) v1](https://github.com/legal-context-protocol/legal-context-protocol)** (`103/103` Phase P1, `400/867` corpus, `0` failures) paired with an experimental **Level 4 Micro-Dispute AI Arbitrator & Escrow** adapter.
+
+> **In plain English:** When AI agents hire each other, `lcp-python` verifies the contract terms before payment, locks funds in auto-triggering escrow, uses a prompt-injection-safe AI judge to rule on the facts, and settles automatically for pennies—escalating to humans (`ESCALATE_HUMAN`) whenever stakes are high.
 
 ---
 
 ## Why `lcp-python`?
 
-AI agents are rapidly gaining wallets and payment rails (`x402`, `AP2`, delegated cards), but **transacting without verifiable terms or recourse** creates an immediate trust gap. `lcp-python` gives Python agent builders two layers in one lightweight package:
+Normal smart contracts can move money, but they cannot verify whether 10 sales leads or a scraped dataset actually work. `lcp-python` gives Python agent builders two layers in one lightweight package:
 
-1. **Conformance-Graded LCP Core (Levels 1–3):** Discover `/.well-known/legal-context.json` over HTTPS, verify byte-exact SHA-256 `atrHash` and `clauseId` digests, evaluate structured terms through a prompt-injection-safe **Buyer Policy Gate** (`APPROVE` / `REJECT` / `ESCALATE_HUMAN`), and issue Ed25519 **Signed Acceptance Receipts**.
-2. **Experimental Level 4 Micro-Dispute Adapter:** Lock funds in an Ed25519 hash-chained **Escrow Ledger** and resolve low-value subjective digital disputes (e.g., \$5–\$500 B2B lead lists, scraped datasets, API deliverables) with proportional splits, deterministic prompt-injection sanitization, dual-order bias checks, and human escalation.
+1. **Pre-Payment Contract Check (LCP Core, Levels 1–3):** Discover `/.well-known/legal-context.json` over HTTPS, verify byte-exact SHA-256 `atrHash` and `clauseId` digests so terms cannot be swapped, enforce spending caps through a prompt-injection-safe **Buyer Policy Gate**, and issue Ed25519 **Signed Acceptance Receipts**.
+2. **Experimental Level 4 Micro-Dispute Referee:** Lock funds in an Ed25519 hash-chained **Escrow Ledger** and resolve \$5–\$500 subjective digital disputes for pennies—with proportional splits (e.g., 6/10 valid leads → 60/40), prompt-injection sanitization, dual-order bias checks, and automatic human handoff above your cap.
 
 > [!IMPORTANT]
 > **Governance & Human-in-the-Loop Boundary:** In line with LCP's foundational principle that *code cannot replace law*, `ArbitratorAgent` is designed strictly as an **opt-in, experimental Level 4 reference adapter for low-value digital micro-disputes** where traditional human arbitration is cost-prohibitive. High-value commitments, untrusted forums, or order-bias divergences automatically surface `ESCALATE_HUMAN` for human review or institutional arbitration (such as AAA-ICDR).
